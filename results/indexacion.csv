@@ -1,0 +1,5 @@
+dataset,metodo,configuracion,tiempo_indexado_s,ram_mb
+sift,IVF-Flat,nlist=1024,30.306,520.573
+sift,IVF-RaBitQ,nlist=1024 FWHT,33.628,613.725
+gist,IVF-Flat,nlist=1024,254.846,3851.981
+gist,IVF-RaBitQ,nlist=1024 FWHT,282.069,4064.496

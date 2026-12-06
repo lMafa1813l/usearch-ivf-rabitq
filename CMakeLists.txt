@@ -16,7 +16,7 @@ if(ENABLE_SSSE3)
     endif()
 endif()
 
-add_executable(evaluar src/main.cpp)
+add_executable(evaluar src/evaluar.cpp)
 add_executable(test_ivf_rabitq src/test_ivf_rabitq.cpp)
 add_executable(query_cli src/query_cli.cpp)
 add_executable(medir_indexacion src/medir_indexacion.cpp)

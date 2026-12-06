@@ -55,7 +55,7 @@ size_t count_arg(string const& value, size_t min_value, size_t max_value, string
 struct options_t {
     string dataset = "sift", data_dir, index_dir = "indices";
     string method = "ivf-rabitq", mode = "adaptativo", vector_file;
-    size_t k = 10, nprobe = 256, query_id = 0;
+    size_t k = 50, nprobe = 256, query_id = 0;
     bool by_id = false, interactive = false;
 };
 

@@ -1,0 +1,8 @@
+CPU: 13th Gen Intel(R) Core(TM) i7-13700K
+Núcleos físicos: 16
+Procesadores lógicos: 24
+RAM instalada: 34359738368 bytes (32.00 GiB)
+RAM utilizable por Windows: 34088280064 bytes (31.75 GiB)
+Sistema operativo: Windows 11 Pro 26H2, x64, compilación 26300.10075
+g++: g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 15.1.0
+CMake: cmake version 4.0.0-rc5
