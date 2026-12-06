@@ -13,45 +13,18 @@ Para evaluar el rendimiento de forma justa, el programa principal compara en una
 - `include/usearch/` — headers base de USearch (`index.hpp`, `index_plugins.hpp`, `index_dense.hpp`) más la implementación y serialización del motor en `index_ivf_rabitq.hpp`.
 - `src/main.cpp` — programa de evaluación comparativa (Fuerza Bruta, HNSW, IVF-Flat e IVF-RaBitQ).
 - `src/test_ivf_rabitq.cpp` — pruebas unitarias (dimensiones arbitrarias, residuos nulos, empates, serialización y exactitud frente a Fuerza Bruta).
-- `src/query_cli.cpp` — consultas desde consola con los índices guardados.
-- `src/medir_indexacion.cpp` — tiempos de construcción y memoria de IVF-Flat e IVF-RaBitQ.
 - `scripts/prepare_datasets.py` — convierte los archivos `.hdf5` de *ann-benchmarks* a formato binario `.bin`.
 - `data/` y `indices/` — carpetas locales (ignoradas en Git) para los datasets y los índices guardados en disco.
 - `LICENSE` — licencia Apache 2.0 de USearch.
 
 ## Compilación y pruebas
 
-Requiere CMake y un compilador GCC/MinGW-w64 de 64 bits con soporte para C++11. Con `g++` y `mingw32-make` en `PATH`, ejecuta desde la raíz del proyecto en `cmd`.
+Requiere un compilador GCC/MinGW-w64 de 64 bits con soporte para C++11. Desde la raíz del proyecto:
 
-```bat
-set "CMAKE_GENERATOR=MinGW Makefiles"
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-build\test_ivf_rabitq.exe
-```
+```bash
+# Compilar y correr las pruebas unitarias
+g++ -O3 -std=c++11 -Iinclude src/test_ivf_rabitq.cpp -o test_ivf_rabitq.exe
+.\test_ivf_rabitq.exe
 
-Si quieres compilar con SSSE3, añade `-DENABLE_SSSE3=ON` al comando de configuración.
-
-## Consultas por consola
-
-```bat
-build\query_cli.exe --dataset sift --query-id 0 --k 10
-build\query_cli.exe --dataset gist --query-id 0 --k 10
-build\query_cli.exe --method ivf-flat --nprobe 128 --vector-file "C:\datos\consulta_sift.txt"
-build\query_cli.exe --method hnsw --query-id 0
-build\query_cli.exe --mode exacto --interactive
-```
-
-Por defecto se usa SIFT, IVF-RaBitQ en modo adaptativo, `nprobe=256` y `k=10`. IVF-RaBitQ e IVF-Flat cargan el mismo archivo `sift-ivf.usearch` o `gist-ivf.usearch`. HNSW carga `sift-hnsw.usearch` o `gist-hnsw.usearch`. Puedes cambiar las rutas con `--index-dir` y `--data-dir`.
-
-`--nprobe` ajusta las listas que se pueden explorar en modo adaptativo y en IVF-Flat. El modo exacto arranca con 8 listas y continúa hasta certificar el resultado.
-
-`--query-id` lee una fila de `test.bin` contando desde cero y muestra el recall cuando `neighbors.bin` contiene al menos `k` vecinos de referencia por consulta. `--vector-file` acepta valores separados por espacios, comas o saltos de línea, con 128 coordenadas para SIFT y 960 para GIST. En modo interactivo escribe `id 0` o `vec` seguido de todas las coordenadas en una línea. Usa `salir` o `exit` para terminar.
-
-## Medir la indexación
-
-```bat
-build\medir_indexacion.exe
-```
-
-El programa lee `train.bin` de SIFT y GIST y construye cada índice IVF con 1024 listas en un hilo. `results/indexacion.csv` recoge el tiempo de entrenamiento, inserción y compactación, y la memoria aproximada del índice terminado en MB decimales. La lectura del dataset queda fuera del cronómetro.
+# Compilar el programa de evaluación
+g++ -O3 -std=c++11 -Iinclude src/main.cpp -o evaluar.exe
