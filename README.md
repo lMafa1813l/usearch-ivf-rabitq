@@ -8,6 +8,14 @@ El motor particiona los vectores con *k-means* (IVF), aplica rotación ortogonal
 
 Para evaluar el rendimiento de forma justa, el programa principal compara en una misma ejecución **Fuerza Bruta**, **USearch HNSW** (original), **IVF-Flat** (mismas listas sin cuantización) e **IVF-RaBitQ**.
 
+## Datasets y protocolo experimental
+
+Los experimentos se ejecutaron sobre dos conjuntos estándar de *ann-benchmarks* (`L2^2` en `float32`):
+- **SIFT-1M:** $1\,000\,000$ vectores de base ($d = 128$, código acolchado $D = 128$) y $10\,000$ consultas disponibles.
+- **GIST-1M:** $1\,000\,000$ vectores de base ($d = 960$, código acolchado $D = 1024$) y $1\,000$ consultas disponibles.
+
+Los benchmarks miden tiempo y memoria de indexación (`nlist = 1024` para IVF frente a HNSW con $M \in \{16, 32\}$) y latencia monohilo junto con $\text{Recall@}k$ ($k \in \{10, 50, 100\}$, eje principal $k = 50$) sobre las primeras 50 consultas de prueba de cada dataset. Los registros CSV completos están disponibles en `results/`.
+
 ## Estructura del proyecto
 
 - `include/usearch/` — headers base de USearch (`index.hpp`, `index_plugins.hpp`, `index_dense.hpp`) más la implementación y serialización del motor en `index_ivf_rabitq.hpp`.
