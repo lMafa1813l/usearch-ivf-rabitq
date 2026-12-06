@@ -11,7 +11,7 @@ Para evaluar el rendimiento de forma justa, el programa principal compara en una
 ## Estructura del proyecto
 
 - `include/usearch/` — headers base de USearch (`index.hpp`, `index_plugins.hpp`, `index_dense.hpp`) más la implementación y serialización del motor en `index_ivf_rabitq.hpp`.
-- `src/main.cpp` — programa de evaluación comparativa (Fuerza Bruta, HNSW, IVF-Flat e IVF-RaBitQ).
+- `src/evaluar.cpp` — programa de evaluación comparativa (Fuerza Bruta, HNSW, IVF-Flat e IVF-RaBitQ).
 - `src/test_ivf_rabitq.cpp` — pruebas unitarias (dimensiones arbitrarias, residuos nulos, empates, serialización y exactitud frente a Fuerza Bruta).
 - `scripts/prepare_datasets.py` — convierte los archivos `.hdf5` de *ann-benchmarks* a formato binario `.bin`.
 - `data/` y `indices/` — carpetas locales (ignoradas en Git) para los datasets y los índices guardados en disco.
@@ -27,4 +27,4 @@ g++ -O3 -std=c++11 -Iinclude src/test_ivf_rabitq.cpp -o test_ivf_rabitq.exe
 .\test_ivf_rabitq.exe
 
 # Compilar el programa de evaluación
-g++ -O3 -std=c++11 -Iinclude src/main.cpp -o evaluar.exe
+g++ -O3 -std=c++11 -Iinclude src/evaluar.cpp -o evaluar.exe
